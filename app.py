@@ -145,6 +145,112 @@ the Marvel Universe was not consistent every year.
 This helps us understand how character introductions
 changed across different periods.
 """)
+
+# Visualization 2: Character alignment
+st.header("Heroes, Villains, or Somewhere in Between?")
+
+st.write("""
+Now that we have explored how the Marvel Universe
+has grown over time, let's take a closer look at
+the different roles these characters play.
+
+Not every Marvel character is a superhero. Some
+are villains, while others do not clearly fit into
+either category. Comparing these groups helps us
+understand the variety of characters in Marvel
+comic books.
+""")
+
+# Prepare character alignment data
+alignment_data = df.copy()
+
+alignment_data["ALIGN"] = (
+    alignment_data["ALIGN"].fillna("Unknown")
+)
+
+# Interactive category filter
+alignment_options = sorted(
+    alignment_data["ALIGN"].unique().tolist()
+)
+
+selected_alignments = st.multiselect(
+    "Select character alignments",
+    options=alignment_options,
+    default=alignment_options
+)
+
+# Filter selected categories
+filtered_alignment = alignment_data[
+    alignment_data["ALIGN"].isin(selected_alignments)
+]
+
+# Count characters in each category
+alignment_counts = (
+    filtered_alignment.groupby("ALIGN")
+    .size()
+    .reset_index(name="Characters")
+)
+
+# Create interactive bar chart
+alignment_chart = alt.Chart(
+    alignment_counts
+).mark_bar(
+    cornerRadiusEnd=5
+).encode(
+    x=alt.X(
+        "ALIGN:N",
+        title="Character Alignment",
+        sort="-y",
+        axis=alt.Axis(labelAngle=0)
+    ),
+    y=alt.Y(
+        "Characters:Q",
+        title="Number of Characters"
+    ),
+    color=alt.Color(
+        "ALIGN:N",
+        scale=alt.Scale(
+            domain=[
+                "Good Characters",
+                "Bad Characters",
+                "Neutral Characters",
+                "Unknown"
+            ],
+            range=[
+                "#2563EB",
+                "#C8102E",
+                "#E5A000",
+                "#9CA3AF"
+            ]
+        ),
+        legend=None
+    ),
+    tooltip=[
+        alt.Tooltip(
+            "ALIGN:N",
+            title="Character Alignment"
+        ),
+        alt.Tooltip(
+            "Characters:Q",
+            title="Number of Characters",
+            format=","
+        )
+    ]
+).properties(
+    title="Distribution of Marvel Character Alignments",
+    height=400
+)
+
+st.altair_chart(
+    alignment_chart,
+    use_container_width=True
+)
+
+st.caption(
+    "Source: FiveThirtyEight / Marvel Wikia. "
+    "Characters without a recorded alignment "
+    "are classified as Unknown."
+)
 # Data source
 st.header("Data Source")
 
