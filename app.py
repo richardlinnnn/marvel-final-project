@@ -24,7 +24,6 @@ def load_data():
 df = load_data()
 
 # Introduction
-st.header("Introduction")
 
 st.write("""
 The Marvel Universe is home to thousands of characters,
