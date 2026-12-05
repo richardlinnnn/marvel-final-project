@@ -251,6 +251,144 @@ st.caption(
     "Characters without a recorded alignment "
     "are classified as Unknown."
 )
+
+# Findings from visualization 2
+st.write("""
+Interestingly, characters classified as bad make up
+the largest group in the dataset, followed by good
+characters. There are also many neutral characters
+and characters whose alignment is unknown. This
+shows that the Marvel Universe is not simply divided
+into heroes and villains. However, having more villains
+in the dataset does not necessarily mean they appear
+more frequently in comic books.
+""")
+
+# Visualization 3: Comic book appearances
+st.header("Which Marvel Characters Appear the Most?")
+
+st.write("""
+While the Marvel Universe contains thousands of
+characters, some appear much more frequently than
+others. Familiar characters such as Spider-Man,
+Captain America, and Wolverine have appeared in
+many different comic book stories.
+
+The following visualization allows readers to
+explore which characters have the most recorded
+comic book appearances. Use the slider to change
+the number of characters displayed and the dropdown
+menu to explore different character alignments.
+""")
+
+# Prepare appearance data
+appearance_data = df.dropna(
+    subset=["APPEARANCES"]
+).copy()
+
+appearance_data["ALIGN"] = (
+    appearance_data["ALIGN"].fillna("Unknown")
+)
+
+# Interactive alignment filter
+appearance_options = ["All Characters"] + sorted(
+    appearance_data["ALIGN"].unique().tolist()
+)
+
+appearance_alignment = st.selectbox(
+    "Filter characters by alignment",
+    appearance_options
+)
+
+if appearance_alignment != "All Characters":
+    appearance_data = appearance_data[
+        appearance_data["ALIGN"] == appearance_alignment
+    ]
+
+# Interactive slider
+top_n = st.slider(
+    "Number of characters to display",
+    min_value=5,
+    max_value=30,
+    value=10,
+    step=5
+)
+
+# Select characters with the most appearances
+top_characters = appearance_data.nlargest(
+    top_n, "APPEARANCES"
+)
+
+# Create horizontal bar chart
+appearance_chart = alt.Chart(
+    top_characters
+).mark_bar(
+    cornerRadiusEnd=4
+).encode(
+    x=alt.X(
+        "APPEARANCES:Q",
+        title="Number of Comic Book Appearances"
+    ),
+    y=alt.Y(
+        "name:N",
+        title="Marvel Character",
+        sort="-x",
+        axis=alt.Axis(labelLimit=350)
+    ),
+    color=alt.Color(
+        "ALIGN:N",
+        title="Character Alignment",
+        scale=alt.Scale(
+            domain=[
+                "Good Characters",
+                "Bad Characters",
+                "Neutral Characters",
+                "Unknown"
+            ],
+            range=[
+                "#2563EB",
+                "#C8102E",
+                "#E5A000",
+                "#9CA3AF"
+            ]
+        )
+    ),
+    tooltip=[
+        alt.Tooltip(
+            "name:N",
+            title="Character"
+        ),
+        alt.Tooltip(
+            "APPEARANCES:Q",
+            title="Comic Book Appearances",
+            format=","
+        ),
+        alt.Tooltip(
+            "ALIGN:N",
+            title="Alignment"
+        ),
+        alt.Tooltip(
+            "Year:Q",
+            title="Introduction Year",
+            format="d"
+        )
+    ]
+).properties(
+    title="Marvel Characters with the Most Appearances",
+    height=top_n * 35
+)
+
+st.altair_chart(
+    appearance_chart,
+    use_container_width=True
+)
+
+st.caption(
+    "Source: FiveThirtyEight / Marvel Wikia. "
+    "Characters with missing appearance counts "
+    "are excluded. Appearance counts do not "
+    "necessarily measure character popularity."
+)
 # Data source
 st.header("Data Source")
 
