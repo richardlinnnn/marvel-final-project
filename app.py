@@ -605,11 +605,5 @@ st.markdown("""
 - [Marvel Project Source Code](https://github.com/richardlinnnn/marvel-final-project)
 """)
 
-st.divider()
 
-st.caption(
-    "Created by Richard Lin | "
-    "University of Illinois Urbana-Champaign | "
-    "IS 445 Data Visualization | Fall 2026"
-)
 
