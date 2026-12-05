@@ -389,6 +389,133 @@ st.caption(
     "are excluded. Appearance counts do not "
     "necessarily measure character popularity."
 )
+
+# Findings from visualization 3
+st.write("""
+Spider-Man has the most recorded comic book
+appearances in the dataset, followed by Captain
+America and Wolverine. Another interesting finding
+is that eight of the ten most frequently appearing
+characters are classified as good.
+
+Although bad characters make up the largest group
+in the dataset, none appear in the overall top ten.
+This shows that having more characters in a category
+does not necessarily mean that those characters
+appear more often in comic books.
+""")
+
+# Visualization 4: Distribution of appearances
+st.header("Do All Marvel Characters Get Equal Attention?")
+
+st.write("""
+After exploring the characters with the most
+appearances, we can now look at the rest of
+the Marvel Universe. Some characters appear
+in thousands of comic books, while others
+may only appear a few times.
+
+The histogram below helps us understand how
+comic book appearances are distributed across
+different characters. Each bar represents a
+range of appearance counts, and its height
+shows how many characters fall into that range.
+""")
+
+# Prepare appearance distribution data
+distribution_data = df.dropna(
+    subset=["APPEARANCES"]
+).copy()
+
+# Interactive appearance limit
+max_appearances = st.select_slider(
+    "Maximum comic book appearances to display",
+    options=[10, 25, 50, 100, 250, 500, 1000, 5000],
+    value=100
+)
+
+# Filter the dataset
+filtered_distribution = distribution_data[
+    distribution_data["APPEARANCES"] <= max_appearances
+]
+
+# Interactive number of bins
+bin_count = st.slider(
+    "Number of histogram bins",
+    min_value=5,
+    max_value=50,
+    value=20,
+    step=5
+)
+
+# Create histogram
+distribution_chart = alt.Chart(
+    filtered_distribution
+).mark_bar(
+    color="#C8102E",
+    opacity=0.85
+).encode(
+    x=alt.X(
+        "APPEARANCES:Q",
+        bin=alt.Bin(maxbins=bin_count),
+        title="Number of Comic Book Appearances"
+    ),
+    y=alt.Y(
+        "count():Q",
+        title="Number of Characters"
+    ),
+    tooltip=[
+        alt.Tooltip(
+            "APPEARANCES:Q",
+            bin=alt.Bin(maxbins=bin_count),
+            title="Appearance Range"
+        ),
+        alt.Tooltip(
+            "count():Q",
+            title="Number of Characters",
+            format=","
+        )
+    ]
+).properties(
+    title="Distribution of Marvel Comic Book Appearances",
+    height=450
+)
+
+# Allow Altair to handle the full dataset
+alt.data_transformers.disable_max_rows()
+
+st.altair_chart(
+    distribution_chart,
+    use_container_width=True
+)
+
+st.caption(
+    "Source: FiveThirtyEight / Marvel Wikia. "
+    "Characters with missing appearance counts "
+    "are excluded."
+)
+
+# Summary statistics
+col1, col2 = st.columns(2)
+
+col1.metric(
+    "Characters in Selected Range",
+    f"{len(filtered_distribution):,}"
+)
+
+col2.metric(
+    "Median Appearances (All Recorded Characters)",
+    f"{distribution_data['APPEARANCES'].median():,.0f}"
+)
+
+st.write("""
+Use the controls above to explore characters
+with different numbers of comic book appearances.
+This provides a broader view of the Marvel Universe
+and helps us understand the difference between
+frequently appearing characters and those who
+receive less attention.
+""")
 # Data source
 st.header("Data Source")
 
