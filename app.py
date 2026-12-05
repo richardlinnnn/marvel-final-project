@@ -12,7 +12,7 @@ st.set_page_config(
 # Title and author
 st.title("Beyond the Heroes: Exploring the Marvel Universe Through Data")
 
-# By Richard Lin
+st.markdown("**By Richard Lin**")
 
 # Load the Marvel dataset
 url = "https://raw.githubusercontent.com/fivethirtyeight/data/master/comic-characters/marvel-wikia-data.csv"
