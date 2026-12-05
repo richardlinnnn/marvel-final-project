@@ -135,6 +135,16 @@ st.metric(
     "Characters Introduced During Selected Period",
     f"{len(filtered_years):,}"
 )
+st.write("""
+One interesting pattern in the data is the increase
+in new characters during the early 1990s. In 1993,
+554 characters were introduced, making it the
+highest point between 1980 and 2000. The number
+declined afterward, showing that the growth of
+the Marvel Universe was not consistent every year.
+This helps us understand how character introductions
+changed across different periods.
+""")
 # Data source
 st.header("Data Source")
 
