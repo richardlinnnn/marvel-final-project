@@ -56,6 +56,85 @@ character alignments, and introduction years.
 
 st.dataframe(df.head(10))
 
+# Visualization 1: Marvel characters over time
+st.header("How Has the Marvel Universe Grown Over Time?")
+
+st.write("""
+The Marvel Universe has expanded over several decades,
+with new characters being introduced to different
+comic book stories. Looking at when these characters
+first appeared helps us understand how the Marvel
+Universe has developed over time.
+
+Use the slider below to explore different periods
+and hover over the chart to see how many characters
+were introduced each year.
+""")
+
+# Prepare the year data
+year_data = df.dropna(subset=["Year"]).copy()
+year_data["Year"] = year_data["Year"].astype(int)
+
+min_year = int(year_data["Year"].min())
+max_year = int(year_data["Year"].max())
+
+# Interactive year slider
+year_range = st.slider(
+    "Select a year range",
+    min_value=min_year,
+    max_value=max_year,
+    value=(min_year, max_year)
+)
+
+# Filter the dataset
+filtered_years = year_data[
+    (year_data["Year"] >= year_range[0]) &
+    (year_data["Year"] <= year_range[1])
+]
+
+# Count characters introduced each year
+year_counts = (
+    filtered_years.groupby("Year")
+    .size()
+    .reset_index(name="Characters")
+)
+
+# Create the interactive line chart
+year_chart = alt.Chart(year_counts).mark_line(
+    point=True,
+    color="#C8102E",
+    strokeWidth=3
+).encode(
+    x=alt.X(
+        "Year:Q",
+        title="Year",
+        axis=alt.Axis(format="d"),
+        scale=alt.Scale(zero=False)
+    ),
+    y=alt.Y(
+        "Characters:Q",
+        title="Number of New Characters"
+    ),
+    tooltip=[
+        alt.Tooltip("Year:Q", format="d"),
+        alt.Tooltip("Characters:Q")
+    ]
+).properties(
+    title="Marvel Character Introductions by Year",
+    height=450
+).interactive()
+
+st.altair_chart(year_chart, use_container_width=True)
+
+st.caption(
+    "Source: FiveThirtyEight / Marvel Wikia. "
+    "Characters with missing introduction years are excluded."
+)
+
+st.metric(
+    "Characters Introduced During Selected Period",
+    f"{len(filtered_years):,}"
+)
 # Data source
 st.header("Data Source")
 
