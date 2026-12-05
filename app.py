@@ -516,10 +516,100 @@ and helps us understand the difference between
 frequently appearing characters and those who
 receive less attention.
 """)
-# Data source
-st.header("Data Source")
+
+# Findings from visualization 4
+st.write("""
+The histogram shows that most characters have
+relatively few comic book appearances. The median
+number of appearances is only three, meaning that
+half of the characters with recorded appearance
+counts have appeared three times or fewer.
+
+This is a major difference compared to characters
+such as Spider-Man and Captain America, who have
+appeared thousands of times. Although the Marvel
+Universe contains thousands of characters, only
+a small portion appear frequently throughout its
+comic book stories.
+""")
+
+# Conclusion
+st.divider()
+
+st.header("What Can We Learn from the Marvel Universe?")
+
+st.write("""
+Exploring the Marvel Universe through data reveals
+patterns that may not be obvious when reading comic
+books or watching Marvel movies. The number of new
+characters introduced each year has changed over
+time, with a noticeable increase during the early
+1990s.
+
+The data also shows that bad characters outnumber
+good characters, yet good characters make up most
+of the ten characters with the highest appearance
+counts. This suggests that the number of characters
+in a particular group does not necessarily reflect
+how frequently they appear in comic books.
+
+Finally, the distribution of appearances shows
+a large difference between frequently appearing
+characters and lesser-known characters. While
+some appear thousands of times, many appear only
+a few times. Together, these findings provide a
+better understanding of how the Marvel comic book
+universe has developed and how different characters
+contribute to its stories.
+""")
+
+# Dataset limitations
+st.header("Understanding the Limitations")
+
+st.write("""
+Although this dataset provides useful information,
+it is important to recognize its limitations.
+The dataset is historical, with recorded character
+introduction years ranging from 1939 to 2013.
+It does not represent the current Marvel Universe
+or include every character introduced since then.
+
+Some characters also have missing information,
+including introduction years, alignments, and
+appearance counts. Additionally, the number of
+comic book appearances does not directly measure
+how popular a character is among fans.
+""")
+
+# Data sources
+st.divider()
+
+st.header("Data Sources and Methodology")
+
+st.write("""
+All four visualizations were created using the
+Marvel Comic Characters dataset published by
+FiveThirtyEight and originally collected from
+Marvel Wikia. The dataset contains 16,376 character
+records and 13 variables.
+
+Python and Pandas were used to prepare and analyze
+the data. Altair was used to create the interactive
+visualizations, and Streamlit was used to present
+the article to the public.
+""")
 
 st.markdown("""
-[FiveThirtyEight - Marvel Comic Characters Dataset](https://github.com/fivethirtyeight/data/tree/master/comic-characters)
+- [Original FiveThirtyEight Dataset and Documentation](https://github.com/fivethirtyeight/data/tree/master/comic-characters)
+- [Download the Marvel CSV Dataset](https://raw.githubusercontent.com/fivethirtyeight/data/master/comic-characters/marvel-wikia-data.csv)
+- [Marvel Project Source Code](https://github.com/richardlinnnn/marvel-final-project)
 """)
+
+st.divider()
+
+st.caption(
+    "Created by Richard Lin | "
+    "University of Illinois Urbana-Champaign | "
+    "IS 445 Data Visualization | Fall 2026"
+)
 
