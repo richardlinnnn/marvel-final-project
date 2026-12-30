@@ -150,12 +150,4 @@ This project demonstrates how data cleaning, exploratory data analysis, statisti
 
 By integrating Python-based data processing with interactive dashboard development and cloud deployment, the project highlights the practical application of data analytics and information visualization techniques.
 
-## Author
 
-Richard Lin
-
-University of Illinois Urbana-Champaign
-
-Information Science | Minor in Business
-
-[GitHub](https://github.com/richardlinnnn)
