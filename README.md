@@ -76,6 +76,32 @@ An interactive histogram examines the distribution of comic book appearances, wi
 - Eight of the ten most frequently appearing characters were classified as good.
 - The median number of comic book appearances was only three, indicating a highly right-skewed distribution.
 
+## Visualizations
+
+### Character Introductions Over Time
+
+![Character Introductions Over Time](character_introductions.png)
+
+An interactive time-series visualization with an adjustable year range, displaying historical character introduction trends from 1939 to 2013.
+
+### Character Alignment Distribution
+
+![Character Alignment Distribution](alignment_distribution.png)
+
+An interactive bar chart comparing good, bad, neutral, and unknown character alignments through multi-select filtering.
+
+### Most Frequently Appearing Characters
+
+![Most Frequently Appearing Characters](top_characters.png)
+
+A dynamic ranking visualization with character alignment filters and an adjustable number of displayed characters.
+
+### Character Appearance Distribution
+
+![Character Appearance Distribution](appearance_distribution.png)
+
+An interactive histogram with customizable bin sizes, illustrating the right-skewed distribution of comic book appearances. The example shown is limited to 100 appearances.
+
 ## Limitations and Future Improvements
 
 The dataset represents historical Marvel comic book records and does not reflect recent character introductions or appearances.
